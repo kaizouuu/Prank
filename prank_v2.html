@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vérification du code…</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #020617;
+    color: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+  }
+  .card {
+    background: #020617;
+    border-radius: 16px;
+    padding: 28px 22px 30px;
+    max-width: 420px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+  .loader {
+    border: 6px solid #1f2933;
+    border-top: 6px solid #22c55e;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 8px; }
+  p { opacity: .9; }
+  img { max-width: 100%; border-radius: 12px; margin-top: 14px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div id="loading">
+      <h1>Vérification du code promo…</h1>
+      <p>Connexion au serveur</p>
+      <div class="loader"></div>
+      <p>Merci de patienter</p>
+    </div>
+
+    <div id="result" class="hidden">
+      <h1>🖕 Tu t'es bien fait niker !</h1>
+      <p>Le code est invalide depuis… toujours.</p>
+      <img src="https://media.giphy.com/media/l0HU6q9iI6hZl0R8I/giphy.gif" alt="doigt d'honneur gif" />
+    </div>
+  </div>
+
+<script>
+  setTimeout(() => {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+  }, 3000);
+</script>
+</body>
+</html>
